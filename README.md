@@ -1,5 +1,7 @@
 # paper-trader
 
+[![ci](https://github.com/Vivek-Reddy7/paper-trader/actions/workflows/ci.yml/badge.svg)](https://github.com/Vivek-Reddy7/paper-trader/actions/workflows/ci.yml)
+
 A market data pipeline and backtesting engine, in Python. Ingests daily
 bars, stores them, runs a strategy over them, and reports what would have
 happened.
@@ -145,9 +147,31 @@ Commission is recorded on the `Fill` rather than deducted straight from
 cash, so `reconcile()` still balances. There's a test that fails if you
 take the shortcut.
 
+## How this compares
+
+It is not a competitor to the established engines, and does not try to be.
+
+| Alternative | What it is | Why it is not the same thing |
+|---|---|---|
+| [backtrader](https://github.com/mementum/backtrader) | Mature event-driven Python library (GPL-3.0) | Far more features; the point here is a codebase small enough to verify by hand |
+| [vectorbt](https://github.com/polakowo/vectorbt) | Fast vectorised backtesting | Built for scanning many parameter sets quickly, not for following one bar at a time |
+| [zipline-reloaded](https://github.com/stefan-jansen/zipline-reloaded) | Maintained fork of Zipline (Apache-2.0) | Calendars and data bundles; a much larger thing to learn |
+| [backtesting.py](https://github.com/kernc/backtesting.py) | Lightweight library (AGPL-3.0) | A small API, but its AGPL licence is a barrier to embedding it elsewhere |
+| [QuantConnect LEAN](https://github.com/QuantConnect/Lean) | Institutional-scale engine (Apache-2.0) | Live and backtest across assets; far beyond one person reading it end to end |
+
+What it offers instead is about 1,200 lines of source where the bugs that
+are invisible in the output (lookahead fills, duplicated bars, cost charged
+without a ledger entry) each have a test. The [project
+analysis](docs/project-analysis.md) rates its novelty **Low** and sets out
+the strongest criticisms, including that the cost result above rests on one
+stock and one strategy.
+
 ## Not done yet
 
 - Exchange calendar, so holiday gaps stop being reported as suspicious
 - Position sizing beyond all-in / all-out on one symbol
 - A broker data source behind the same `DataSource` interface
 - Sharpe and per-trade statistics in the report
+- Dividends and corporate actions: bars are stored as raw OHLCV, so returns
+  exclude dividends
+- The cost experiment on more than one symbol
