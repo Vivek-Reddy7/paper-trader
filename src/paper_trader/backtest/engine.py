@@ -72,14 +72,28 @@ class BacktestResult:
         return worst
 
 
+FILL_TIMINGS = ("next_open", "same_close")
+
+
 def run(
     bars: list[Bar],
     strategy: Strategy,
     starting_cash: float = 100_000.0,
     costs: CostModel = FREE,
+    fill_timing: str = "next_open",
 ) -> BacktestResult:
+    """Backtest one symbol.
+
+    fill_timing="next_open" is the honest default: a signal computed from
+    today's close is filled at tomorrow's open. "same_close" fills at the
+    close the signal was computed from -- the lookahead mistake this
+    project started with. It exists only so the size of that bias can be
+    measured; never use it to judge a strategy.
+    """
     if not bars:
         raise ValueError("no bars to backtest")
+    if fill_timing not in FILL_TIMINGS:
+        raise ValueError(f"fill_timing must be one of {FILL_TIMINGS}, got {fill_timing!r}")
 
     symbol = bars[0].symbol
     if any(b.symbol != symbol for b in bars):
@@ -101,7 +115,15 @@ def run(
 
         # Now decide, using history only up to and including today.
         signal = strategy.on_bar(bars[: i + 1])
-        if signal is not Signal.HOLD:
+        if fill_timing == "same_close":
+            # Biased on purpose: trade at a price only known after the fact.
+            if signal is Signal.BUY and not portfolio.positions:
+                qty = portfolio.max_affordable(bar.close)
+                if qty > 0:
+                    portfolio.buy(bar.day, symbol, qty, bar.close)
+            elif signal is Signal.SELL and portfolio.positions.get(symbol, 0) > 0:
+                portfolio.sell(bar.day, symbol, portfolio.positions[symbol], bar.close)
+        elif signal is not Signal.HOLD:
             pending = signal
 
         equity.append(EquityPoint(day=bar.day, value=portfolio.market_value({symbol: bar.close})))

@@ -43,7 +43,9 @@ class SmaCrossover(Strategy):
         if len(history) < self.slow + 1:
             return Signal.HOLD
 
-        closes = [b.close for b in history]
+        # Only the last slow+1 closes matter; reading all of history every
+        # bar made long backtests quadratic for no change in the answer.
+        closes = [b.close for b in history[-(self.slow + 1):]]
 
         fast_now = sma(closes, self.fast)
         slow_now = sma(closes, self.slow)

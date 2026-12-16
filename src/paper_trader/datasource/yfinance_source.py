@@ -18,6 +18,21 @@ from paper_trader.datasource.base import Bar, DataSource
 
 
 class YFinanceSource(DataSource):
+    """adjusted=True asks Yahoo for split- and dividend-adjusted OHLC.
+
+    Unadjusted prices are right for "what did the screen show that day",
+    and wrong for any backtest spanning a split: a 1:5 split looks like an
+    80% crash. Multi-year studies must use adjusted=True.
+
+    Rows that fail Bar validation (adjustment rounding occasionally puts
+    open a hair outside high/low) are dropped, not repaired, and counted
+    in `self.rejected` so the caller can report how many.
+    """
+
+    def __init__(self, adjusted: bool = False) -> None:
+        self.adjusted = adjusted
+        self.rejected: dict[str, int] = {}
+
     def fetch(self, symbol: str, start: date, end: date) -> list[Bar]:
         try:
             import yfinance as yf
@@ -32,7 +47,7 @@ class YFinanceSource(DataSource):
             start=start.isoformat(),
             end=(end + timedelta(days=1)).isoformat(),
             progress=False,
-            auto_adjust=False,
+            auto_adjust=self.adjusted,
         )
 
         if frame is None or frame.empty:
@@ -56,17 +71,20 @@ class YFinanceSource(DataSource):
             if any(v != v for v in values):  # NaN != NaN
                 continue
 
-            bars.append(
-                Bar(
-                    symbol=symbol,
-                    day=index.date() if hasattr(index, "date") else date.fromisoformat(str(index)[:10]),
-                    open=float(row["Open"]),
-                    high=float(row["High"]),
-                    low=float(row["Low"]),
-                    close=float(row["Close"]),
-                    volume=int(row["Volume"]),
+            try:
+                bars.append(
+                    Bar(
+                        symbol=symbol,
+                        day=index.date() if hasattr(index, "date") else date.fromisoformat(str(index)[:10]),
+                        open=float(row["Open"]),
+                        high=float(row["High"]),
+                        low=float(row["Low"]),
+                        close=float(row["Close"]),
+                        volume=int(row["Volume"]),
+                    )
                 )
-            )
+            except ValueError:
+                self.rejected[symbol] = self.rejected.get(symbol, 0) + 1
 
         bars.sort(key=lambda b: b.day)
         return bars
