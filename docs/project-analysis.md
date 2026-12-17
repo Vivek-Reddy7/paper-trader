@@ -251,3 +251,26 @@ deadline was given, so stages are sized relatively.
 > - **Top criticism 2 — data and legal gaps:** raw prices with no dividend handling, and a public repository with no LICENSE file.
 > - **Approach:** bottom-up. The primitives are proven; gather wider evidence before adding portfolio features.
 > - **First next step:** decide on a licence (the owner's choice), then run Stage 2's multi-symbol cost experiment to see whether the finding survives.
+
+---
+
+## Addendum, 2026-12-17: the multi-symbol experiment
+
+Stage 2's experiment has now been run: see [nifty50-study.md](nifty50-study.md).
+How it answers the criticisms above:
+
+- **"The headline results are thin."** Partly answered. It now covers 41
+  stocks plus the index over 16 years. It is still one strategy family,
+  and the universe has survivorship bias.
+- **Raw prices.** Answered for the study, which uses adjusted prices
+  through `YFinanceSource(adjusted=True)`. The CLI still uses raw prices.
+- **In-sample selection.** Unchanged. Four windows were tried, and the
+  write-up says so.
+- **Quadratic bar handling.** Partly answered. The strategy now reads a
+  fixed window, but the engine still slices a growing list.
+- **No LICENSE file.** Unchanged; still the owner's decision.
+
+The result moved the project's one finding. The interesting claim is no
+longer "costs don't change the ranking". It is that a daily SMA crossover
+loses to buy-and-hold on almost every NIFTY 50 stock, and that same-close
+fill bias is negligible for it.

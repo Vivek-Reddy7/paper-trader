@@ -19,5 +19,3 @@ data/
 report.html
 chart-*.png
 
-# study price cache (re-creatable with: research/nifty50_study.py ingest)
-research/data/

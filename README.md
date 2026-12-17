@@ -46,7 +46,7 @@ python -m paper_trader.cli backtest INFY.NS --start 2024-01-01 --end 2025-12-31 
 ```
 
 ```bash
-PYTHONPATH=src python -m pytest      # 49 tests
+PYTHONPATH=src python -m pytest      # 56 tests
 ```
 
 ## How it fits together
@@ -55,8 +55,9 @@ PYTHONPATH=src python -m pytest      # 49 tests
 datasource/  fetch bars from somewhere, validate at the boundary
 storage/     SQLite store with idempotent writes and gap detection
 strategy/    signal generation, no lookahead
-backtest/    walk bars forward, fill orders, track equity
+backtest/    walk bars forward, fill orders, track equity, risk metrics
 portfolio.py simulated cash and positions, reconciled against a fill log
+research/    multi-stock studies built on the engine, with their outputs
 ```
 
 `ingest` and `backtest` are deliberately separate commands. Fetching is
@@ -147,6 +148,43 @@ Commission is recorded on the `Fill` rather than deducted straight from
 cash, so `reconcile()` still balances. There's a test that fails if you
 take the shortcut.
 
+## Then I ran it on the NIFTY 50
+
+One stock over two years is an anecdote. So I ran the same strategy on 41
+NIFTY 50 stocks and the index itself, 2010 to 2025, with adjusted prices,
+two fill timings and three cost levels. Full write-up:
+[docs/nifty50-study.md](docs/nifty50-study.md).
+
+Medians across the 41 stocks, next-open fills, realistic Indian delivery
+costs (0.12% + 0.05% slippage per side):
+
+| windows | strategy CAGR | buy-and-hold CAGR | stocks beating B&H | trades/yr |
+|---------|---------------|-------------------|--------------------|-----------|
+| 5/20    | 5.8%          | 17.2%             | 5%                 | 15.8      |
+| 10/30   | 9.3%          | 17.2%             | 10%                | 9.3       |
+| 20/50   | 7.3%          | 17.2%             | 5%                 | 5.4       |
+| 50/200  | 7.7%          | 17.2%             | 5%                 | 1.3       |
+
+Three things came out of it:
+
+- **Holding wins.** No window comes close. The INFY table above made 20/50
+  look good because INFY happened to go nowhere in those two years.
+- **The fill bug I was proudest of fixing barely matters here.** Filling
+  at the signal bar's close instead of the next open moves median CAGR by
+  −0.04 to +0.19 points. A daily crossover says nothing about tomorrow's
+  gap. The next-open rule stays, because for faster signals it will
+  matter, but "invisible bug" doesn't mean "big bug".
+- **Cost drag is linear in turnover**, about 0.19 points of CAGR per trade
+  per year, so 2.9 points a year for 5/20 and 0.26 for 50/200.
+
+The universe is today's constituents, so it has survivorship bias. That is
+why the index is reported separately in the write-up.
+
+```bash
+PYTHONPATH=src python research/nifty50_study.py ingest   # once, network
+PYTHONPATH=src python research/nifty50_study.py run      # offline, ~7 s
+```
+
 ## How this compares
 
 It is not a competitor to the established engines, and does not try to be.
@@ -163,15 +201,16 @@ What it offers instead is about 1,200 lines of source where the bugs that
 are invisible in the output (lookahead fills, duplicated bars, cost charged
 without a ledger entry) each have a test. The [project
 analysis](docs/project-analysis.md) rates its novelty **Low** and sets out
-the strongest criticisms, including that the cost result above rests on one
-stock and one strategy.
+the strongest criticisms, including that the cost result above rested on one
+stock and one strategy, which the NIFTY 50 study then tested.
 
 ## Not done yet
 
 - Exchange calendar, so holiday gaps stop being reported as suspicious
 - Position sizing beyond all-in / all-out on one symbol
 - A broker data source behind the same `DataSource` interface
-- Sharpe and per-trade statistics in the report
-- Dividends and corporate actions: bars are stored as raw OHLCV, so returns
-  exclude dividends
-- The cost experiment on more than one symbol
+- Sharpe and per-trade statistics in the CLI report (the metrics exist in
+  `backtest/metrics.py` and the study uses them; the report doesn't yet)
+- Dividends and corporate actions in the CLI: it still stores raw OHLCV.
+  The study uses `YFinanceSource(adjusted=True)`; the CLI has no flag for it
+- A survivorship-free universe (historical index membership)
