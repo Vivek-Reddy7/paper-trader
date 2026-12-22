@@ -1,0 +1,88 @@
+{
+  "seed": 20261221,
+  "B": 1000,
+  "blocks": [
+    5,
+    20,
+    60
+  ],
+  "main_block": 20,
+  "n_stocks": 43,
+  "common_days": 3943,
+  "rules": [
+    "SMA 5/20",
+    "SMA 10/30",
+    "SMA 20/50",
+    "SMA 50/200",
+    "TSMOM 1m",
+    "TSMOM 3m",
+    "TSMOM 6m",
+    "TSMOM 12m"
+  ],
+  "snooping": {
+    "block_5": {
+      "K": 344,
+      "best_mean_daily": 0.0001483305825361299,
+      "best_t": 0.5068403619228057,
+      "rc_p": 1.0,
+      "spa_p": 0.999,
+      "rw_rejections": 0,
+      "n_t_above_3": 0,
+      "n_t_above_196": 0,
+      "n_t_below_minus196": 178
+    },
+    "block_20": {
+      "K": 344,
+      "best_mean_daily": 0.0001483305825361299,
+      "best_t": 0.5068403619228057,
+      "rc_p": 1.0,
+      "spa_p": 0.999,
+      "rw_rejections": 0,
+      "n_t_above_3": 0,
+      "n_t_above_196": 0,
+      "n_t_below_minus196": 178
+    },
+    "block_60": {
+      "K": 344,
+      "best_mean_daily": 0.0001483305825361299,
+      "best_t": 0.5068403619228057,
+      "rc_p": 1.0,
+      "spa_p": 0.999,
+      "rw_rejections": 0,
+      "n_t_above_3": 0,
+      "n_t_above_196": 0,
+      "n_t_below_minus196": 178
+    },
+    "dsr_best_strategy": {
+      "stock": "BAJFINANCE.NS",
+      "rule": "SMA 10/30",
+      "K": 344,
+      "sr_best_ann": 1.434007090118555,
+      "sr0_ann": 0.6767493600113659,
+      "dsr": 0.9989190502334566
+    },
+    "dsr_best_vs_bh": {
+      "stock": "TMPV.NS",
+      "rule": "SMA 20/50",
+      "K": 344,
+      "sr_best_ann": 0.13382089134378441,
+      "sr0_ann": 0.7122693683716783,
+      "dsr": 0.01105205325529787
+    },
+    "pbo_vs_bh": {
+      "N": 344,
+      "S": 16,
+      "combos": 12870,
+      "pbo": 0.4732711732711733,
+      "oos_best_mean_daily": -0.00040097892444471904,
+      "oos_median_mean_daily": -0.00038326328780542094
+    },
+    "oos_persistence": {
+      "median_is_best_excess_pct": -4.58531772352843,
+      "median_oos_excess_of_is_best_pct": -9.416237989271558,
+      "median_oos_excess_all_rules_pct": -9.388421718578593,
+      "pct_is_best_still_top_half": 44.18604651162791,
+      "spearman_is_oos_all": 0.1421670444864353
+    }
+  }
+}

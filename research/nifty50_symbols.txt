@@ -1,16 +1,17 @@
-# NIFTY 50 constituents as listed on Wikipedia's NIFTY 50 page, 'as of 8 December 2025' (fetched 17 Dec 2026).
-# 49 symbols parsed. Today's constituents, so the study inherits survivorship bias: see RESULTS.md.
+# NIFTY 50 constituents, checked 21 Dec 2026 against the HSBC MF constituent file dated 29 Sep 2025, which already reflects the changes effective 30 Sep 2025 (INDIGO, MAXHEALTH in; HEROMOTOCO, INDUSINDBK out)
+# (HSBC MF constituent file, 50 ISINs) and NSE press releases to 31 Dec 2025.
+# Correction: the earlier Wikipedia-parsed list (17 Dec) wrongly had BSE and missed LT and WIPRO.
+# TMPV = Tata Motors (passenger vehicles) after the Oct 2025 demerger. Today's constituents carry survivorship bias: see rigour/survivorship.py.
 ADANIENT
 ADANIPORTS
 APOLLOHOSP
 ASIANPAINT
 AXISBANK
 BAJAJ-AUTO
-BAJFINANCE
 BAJAJFINSV
+BAJFINANCE
 BEL
 BHARTIARTL
-BSE
 CIPLA
 COALINDIA
 DRREDDY
@@ -29,6 +30,7 @@ ITC
 JIOFIN
 JSWSTEEL
 KOTAKBANK
+LT
 M&M
 MARUTI
 MAXHEALTH
@@ -38,14 +40,15 @@ ONGC
 POWERGRID
 RELIANCE
 SBILIFE
-SHRIRAMFIN
 SBIN
+SHRIRAMFIN
 SUNPHARMA
-TCS
 TATACONSUM
-TMPV
 TATASTEEL
+TCS
 TECHM
 TITAN
+TMPV
 TRENT
 ULTRACEMCO
+WIPRO

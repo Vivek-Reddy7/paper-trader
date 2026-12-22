@@ -185,6 +185,18 @@ PYTHONPATH=src python research/nifty50_study.py ingest   # once, network
 PYTHONPATH=src python research/nifty50_study.py run      # offline, ~7 s
 ```
 
+### The follow-up paper
+
+The study above uses today's constituents, ignores interest on cash and has no
+inference. [`research/rigour/`](research/rigour/) redoes it properly:
+- a point-in-time NIFTY 50 universe and absolute-momentum rules;
+- dated Indian costs and taxes, and bootstrap confidence intervals;
+- multiple-testing corrections and a decomposition of the gap.
+
+It is the code behind the paper *Where Does the Gap Go? An Honest Decomposition
+of Trend-Following Returns on NIFTY 50 Stocks, 2011–2025*. Its README has the
+steps to reproduce every table and figure.
+
 ## How this compares
 
 It is not a competitor to the established engines, and does not try to be.

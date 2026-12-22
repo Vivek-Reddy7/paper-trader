@@ -1,0 +1,74 @@
+{
+ "rf0": {
+  "K": 344,
+  "spa": {
+   "K": 344,
+   "best_mean_daily": 0.0001325004823169726,
+   "best_t": 0.43582319162429606,
+   "rc_p": 1.0,
+   "spa_p": 1.0,
+   "rw_rejections": 0,
+   "n_t_above_3": 0,
+   "n_t_above_196": 0,
+   "n_t_below_minus196": 170
+  },
+  "dsr_best_vs_bh": {
+   "stock": "TMPV.NS",
+   "rule": "SMA 20/50",
+   "K": 344,
+   "sr_best_ann": 0.12399673495150232,
+   "sr0_ann": 0.6890423026245028,
+   "dsr": 0.017881703416170652
+  },
+  "pbo_vs_bh": {
+   "N": 344,
+   "S": 16,
+   "combos": 12870,
+   "pbo": 0.6469308469308469,
+   "oos_best_mean_daily": -0.0005338078230849709,
+   "oos_median_mean_daily": -0.000390426025293554
+  },
+  "oos_persistence_2019_2025": {
+   "median_oos_excess_of_is_best_pct": -10.60031322296127,
+   "median_oos_excess_all_rules_pct": -10.045521299906298,
+   "pct_is_best_still_top_half": 53.48837209302325,
+   "spearman_is_oos_all": 0.11690048256772012
+  }
+ },
+ "cash_interest": {
+  "K": 344,
+  "spa": {
+   "K": 344,
+   "best_mean_daily": 0.0002457630656337298,
+   "best_t": 0.8072762968956141,
+   "rc_p": 0.994,
+   "spa_p": 1.0,
+   "rw_rejections": 0,
+   "n_t_above_3": 0,
+   "n_t_above_196": 0,
+   "n_t_below_minus196": 114
+  },
+  "dsr_best_vs_bh": {
+   "stock": "TMPV.NS",
+   "rule": "SMA 20/50",
+   "K": 344,
+   "sr_best_ann": 0.22995532042258476,
+   "sr0_ann": 0.681915917484288,
+   "dsr": 0.046414158504677415
+  },
+  "pbo_vs_bh": {
+   "N": 344,
+   "S": 16,
+   "combos": 12870,
+   "pbo": 0.6395493395493396,
+   "oos_best_mean_daily": -0.0004299338528718276,
+   "oos_median_mean_daily": -0.0003028649837621911
+  },
+  "oos_persistence_2019_2025": {
+   "median_oos_excess_of_is_best_pct": -8.803628147533908,
+   "median_oos_excess_all_rules_pct": -8.10720376019644,
+   "pct_is_best_still_top_half": 48.837209302325576,
+   "spearman_is_oos_all": 0.11923372844732288
+  }
+ }
+}

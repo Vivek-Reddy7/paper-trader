@@ -1,0 +1,5 @@
+yahoo_symbol,ex_date,kind,note
+GRASIM.NS,2010-05-26,demerger,Samruddhi Cement (cement business) demerged; Yahoo series not adjusted (-20.7% vs NIFTY +2.3%)
+ADANIENT.NS,2015-06-03,demerger,Adani Transmission / Adani Power demerger ex-date; Yahoo series not adjusted (-43%) and open is corrupt (294 vs 92 prev close)
+ITC.NS,2025-01-06,demerger,ITC Hotels demerger (1 for 10); Yahoo series not adjusted (-4.6% vs NIFTY -1.6%)
+TMPV.NS,2025-10-14,demerger,Tata Motors commercial-vehicle business (TMCV) demerged 1:1; Yahoo series not adjusted (-40%)
