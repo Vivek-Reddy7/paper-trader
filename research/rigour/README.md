@@ -37,6 +37,7 @@ python -m research.rigour.waterfall         # 4. main results (Tables 1-3, 5)
 python -m research.rigour.risk              #    Table 4
 python -m research.rigour.sensitivity       #    Table 7
 python research/rigour/figures.py           #    Figures 1-3
+python -m research.rigour.tri_check         #    check against the official NIFTY 50 TRIs (needs the index file, below)
 ```
 
 Results are written to `research/output/rigour/`. The committed copies there are the outputs behind the paper. The large daily series (`*_series.csv`) are left out; `waterfall.py` regenerates them.
@@ -66,6 +67,7 @@ Yahoo Finance revises history, so a fresh download can differ slightly from the 
 | `analysis.py`, `run_tax_rf.py` | Earlier full-sample analyses kept as checks | — |
 | `build_data.py` | Downloads the price and dividend data | — |
 | `figures.py` | Paper figures | Figs 1–3 |
+| `tri_check.py` | Buy-and-hold against the official NIFTY 50 and NIFTY 50 Equal Weight total-return indices | §3.1, Limitations |
 
 ## Data and sources
 
@@ -76,6 +78,7 @@ Yahoo Finance revises history, so a fresh download can differ slightly from the 
 | `research/data/external/corporate_actions.csv` | Four demergers missing from the adjusted series | Found in the data; each row notes the event |
 | `research/data/external/oecd_ind_ir3tib.csv` | India 3-month interbank rate, monthly | OECD Main Economic Indicators (SDMX API). Source: OECD. |
 | `research/nifty50_symbols.txt` | Constituents as of 30 Sep 2025 | Index-fund constituent file, checked against NSE Indices releases |
+| `research/data/external/nifty50_tri_monthly.csv` | Month-end NIFTY 50 TRI and NIFTY 50 Equal Weight TRI, Nov 2011–Dec 2025 (columns `index,date,tri`) | niftyindices.com, Reports > Historical Data. **Not redistributed** (NSE Indices terms); download it yourself. |
 | Prices and dividends | Daily adjusted OHLC and dividend amounts | Yahoo Finance via `yfinance`. **Not redistributed**; rebuilt by `build_data.py`. |
 
 ## Use of AI tools

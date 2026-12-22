@@ -27,3 +27,4 @@ chart-*.png
 research/data/external/dividends.csv
 research/output/rigour/*_series.csv
 research/output/rigour/*log*.txt
+research/data/external/nifty50_tri_monthly.csv
