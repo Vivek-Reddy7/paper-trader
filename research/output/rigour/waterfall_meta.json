@@ -1,0 +1,11 @@
+{
+ "window": [
+  "2011-12-01",
+  "2025-12-31"
+ ],
+ "days": 3474,
+ "seed": 20261224,
+ "B": 1000,
+ "block": 20,
+ "calendar": "union of stock trading days"
+}

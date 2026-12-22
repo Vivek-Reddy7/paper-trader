@@ -1,0 +1,11 @@
+{
+ "K": 344,
+ "best_mean_daily": 0.00024597547969218604,
+ "best_t": 0.8072769002206052,
+ "rc_p": 0.997,
+ "spa_p": 1.0,
+ "rw_rejections": 0,
+ "n_t_above_3": 0,
+ "n_t_above_196": 0,
+ "n_t_below_minus196": 114
+}

@@ -1,5 +1,7 @@
 # Runtime
 yfinance>=0.2.40
+numpy>=2.0
+pandas>=2.2
 
 # Dev
 pytest>=8.0

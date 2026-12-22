@@ -19,3 +19,11 @@ data/
 report.html
 chart-*.png
 
+
+# NIFTY 50 study (research/rigour). Publish the hand-built, sourced inputs; keep
+# Yahoo-derived data local (rebuild with `python -m research.rigour.build_data`).
+!research/data/
+!research/data/external/
+research/data/external/dividends.csv
+research/output/rigour/*_series.csv
+research/output/rigour/*log*.txt
