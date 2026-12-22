@@ -8,6 +8,7 @@ Variants
   rate x 0.5      half the interbank rate
   rate = 0        no interest on cash
   stressed, x0.5  stressed costs and half the interbank rate
+  no costs        no trading costs at all (favourable to the rules; paper referee, round 3)
 Buy-and-hold gets the same costs (it holds no cash, so the rate barely affects it).
 Same bootstrap as waterfall.py (seed, B, block)."""
 import json
@@ -22,7 +23,8 @@ VARIANTS = [("baseline", "realistic", lambda r: r),
             ("rate - 1pp", "realistic", lambda r: np.maximum(r - 0.01 / 252, 0.0)),
             ("rate x 0.5", "realistic", lambda r: 0.5 * r),
             ("rate = 0", "realistic", lambda r: 0.0 * r),
-            ("stressed, rate x 0.5", "stressed", lambda r: 0.5 * r)]
+            ("stressed, rate x 0.5", "stressed", lambda r: 0.5 * r),
+            ("no costs", "free", lambda r: r)]
 
 
 def main() -> None:
@@ -47,6 +49,8 @@ def main() -> None:
     rng = np.random.default_rng(wf.SEED)
     idx = stats.stationary_bootstrap_indices(len(cal), wf.B, wf.BLOCK, rng)
     lc = stats.log_cagr
+    ppy = len(cal) / ((cal[-1] - cal[0]).days / 365.25)          # observed trading days a year
+    lcc = lambda x: (np.exp(ppy * np.log1p(x).mean()) - 1.0) * 100.0  # calendar-time CAGR
     rows = []
     for vname, _, _ in VARIANTS:
         bh = port[("Buy-and-hold", vname)]
@@ -54,7 +58,8 @@ def main() -> None:
             r = port[(name, vname)]
             b = np.array([lc(r[i]) - lc(bh[i]) for i in idx])
             rows.append(dict(variant=vname, rule=name, excess=lc(r) - lc(bh), lo=np.quantile(b, .025),
-                             hi=np.quantile(b, .975), rule_cagr=lc(r), bh_cagr=lc(bh)))
+                             hi=np.quantile(b, .975), rule_cagr=lc(r), bh_cagr=lc(bh),
+                             excess_calendar=lcc(r) - lcc(bh), bh_cagr_calendar=lcc(bh)))
     d = pd.DataFrame(rows)
     d.to_csv(OUT / "sensitivity.csv", index=False)
     base = d[d.variant == "baseline"].set_index("rule").excess
